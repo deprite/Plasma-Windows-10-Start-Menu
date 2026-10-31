@@ -12,6 +12,14 @@ PlasmoidItem {
         dashboard.toggle()
     }
 
+    function syncDashboardToggle(): void {
+        const panelPosition = root.mapToGlobal(0, 0)
+        dashboardScreen.launcherToggleX = panelPosition.x - dashboard.x
+        dashboardScreen.launcherToggleY = panelPosition.y - dashboard.y
+        dashboardScreen.launcherToggleWidth = root.width
+        dashboardScreen.launcherToggleHeight = root.height
+    }
+
     Plasmoid.icon: Plasmoid.configuration.icon || "start-here-kde"
     Plasmoid.title: i18n("Plasma Start Screen")
     toolTipMainText: Plasmoid.title
@@ -73,7 +81,9 @@ PlasmoidItem {
             }
         }
         onVisibleChanged: {
-            if (!visible) {
+            if (visible) {
+                Qt.callLater(root.syncDashboardToggle)
+            } else {
                 dashboardScreen.dismissTransientUi()
             }
         }
@@ -81,6 +91,8 @@ PlasmoidItem {
         StartScreen {
             id: dashboardScreen
             anchors.fill: parent
+            showLauncherToggle: true
+            launcherToggleIcon: Plasmoid.icon
             onCloseRequested: dashboard.visible = false
         }
     }

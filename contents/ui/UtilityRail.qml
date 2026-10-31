@@ -19,6 +19,7 @@ Rectangle {
     required property string picturesShortcutLabel
     required property string picturesShortcutUrl
     required property bool showSystemSettingsShortcut
+    property real bottomInset: 0
     signal closeRequested()
     signal appListToggleRequested()
 
@@ -190,7 +191,7 @@ Rectangle {
 
     ColumnLayout {
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: 24
+        anchors.bottomMargin: 24 + root.bottomInset
         anchors.horizontalCenter: parent.horizontalCenter
         spacing: 8
 

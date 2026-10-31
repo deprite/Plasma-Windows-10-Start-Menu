@@ -4,6 +4,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Dialogs
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.components as PlasmaComponents3
 import org.kde.plasma.private.kicker as Kicker
 
 FocusScope {
@@ -42,6 +43,12 @@ FocusScope {
     property int sharedLayoutRevision: -1
     property bool settingsPageVisible: false
     property bool appListVisible: plasmoid.configuration.appListOpenOnLaunch
+    property bool showLauncherToggle: false
+    property real launcherToggleX: 0
+    property real launcherToggleY: 0
+    property real launcherToggleWidth: 40
+    property real launcherToggleHeight: 40
+    property var launcherToggleIcon: "start-here-kde"
     readonly property Item keyEventTarget: groupEditorDialog.visible
                                             ? groupNameField
                                             : settingsPageVisible ? null : root
@@ -701,11 +708,16 @@ FocusScope {
         UtilityRail {
             id: utilityRail
             Layout.fillHeight: true
-            Layout.preferredWidth: 88
+            Layout.preferredWidth: root.showLauncherToggle
+                ? Math.max(48, (root.launcherToggleX * 2) + root.launcherToggleWidth)
+                : 88
             backgroundColor: root.railColor
             menuColor: root.tileColor
             accentColor: root.accentColor
             appListVisible: root.appListVisible
+            bottomInset: root.showLauncherToggle
+                ? Math.max(0, root.height - root.launcherToggleY)
+                : 0
             showDocumentsShortcut: plasmoid.configuration.showDocumentsShortcut
             homeShortcutLabel: plasmoid.configuration.homeShortcutLabel
             homeShortcutUrl: plasmoid.configuration.homeShortcutUrl
@@ -789,6 +801,7 @@ FocusScope {
                             onContextRequested: (x, y) => root.openAppContext(parent.modelData, appListDelegate, x, y)
                         }
                     }
+
                 }
 
                 QQC2.Label {
@@ -1076,6 +1089,24 @@ FocusScope {
             onRailColorRequested: value => root.setLauncherPreference("railColor", value)
             onTileColorRequested: value => root.setLauncherPreference("tileColor", value)
             onAccentColorRequested: value => root.setLauncherPreference("accentColor", value)
+        }
+    }
+
+    PlasmaComponents3.ToolButton {
+        id: launcherToggleButton
+        visible: root.showLauncherToggle
+        x: root.launcherToggleX
+        y: root.launcherToggleY
+        width: root.launcherToggleWidth
+        height: root.launcherToggleHeight
+        padding: 0
+        z: 1000
+        Accessible.name: i18n("Close the application launcher")
+        onClicked: root.closeRequested()
+
+        contentItem: Kirigami.Icon {
+            anchors.fill: parent
+            source: root.launcherToggleIcon
         }
     }
 
