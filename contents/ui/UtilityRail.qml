@@ -2,7 +2,6 @@ import QtQuick
 import QtCore
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
 import org.kde.plasma.private.sessions as Sessions
 
 Rectangle {
@@ -131,15 +130,6 @@ Rectangle {
         anchors.topMargin: 28
         anchors.horizontalCenter: parent.horizontalCenter
         spacing: 8
-
-        Kirigami.Icon {
-            Layout.alignment: Qt.AlignHCenter
-            Layout.preferredWidth: 44
-            Layout.preferredHeight: 44
-            source: "start-here-kde"
-        }
-
-        Item { Layout.preferredHeight: 14 }
 
         RailButton {
             visible: root.showDocumentsShortcut
